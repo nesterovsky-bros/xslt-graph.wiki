@@ -20,7 +20,7 @@
 	<b>else if</b> ni ≠ parent[i] <b>then</b>
 		low[i] := Min (low[i], depth[ni])
 
-    <b>if</b> (parent[i] ≠ <b>null</b> <b>and</b> isArticulation) <b>or</b> (parent[i] = null <b>and</b> childCount &gt; 1) <b>then</b>
+    <b>if</b> (parent[i] ≠ <b>null</b> <b>and</b> isArticulation) <b>or</b> (parent[i] = <b>null</b> <b>and</b> childCount &gt; 1) <b>then</b>
 	Output i as articulation point</pre>
 
 <p>That algorithm is based on the fact that connected graph can be represented as a tree of biconnected components. Vertices of such <b>tree</b> are called articulation points. Implementation deals with a depth of each vertex, and with a lowpoint parameter that is also related to graph depth during Depth-First-Seach.</p>
