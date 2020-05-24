@@ -25,7 +25,7 @@
 
 <p>That algorithm is based on the fact that connected graph can be represented as a tree of biconnected components. Vertices of such <b>tree</b> are called articulation points. Implementation deals with a depth of each vertex, and with a lowpoint parameter that is also related to vertex depth during Depth-First-Seach.</p>
 
-<p>Out of intereset we approached to the problem from different perspective. Vertex is an articulation point when no path between its neighbors can be found that does not pass through that vertex. As well as classical algorithm we use Depth-First-Seach to navigate the graph, but in contrast we collect number of cycles that pass through each vertex. If during back pass of Depth-First-Seach we find the number of cycles for some vertex is less then number of its neighbors then it is nessessary an articulation point.</p>
+<p>Out of interest we approached to the problem from different perspective. A vertex is an articulation point if it has neighbors that cannot be combined into a path not containing this vertex. As well as classical algorithm we use Depth-First-Seach to navigate the graph, but in contrast we collect number of cycles that pass through each vertex. If during back pass of Depth-First-Seach we find the number of cycles for some vertex is less then number of its neighbors then it is necessary an articulation point.</p>
 
 <h3>Here is pseudocode:</h3>
 
