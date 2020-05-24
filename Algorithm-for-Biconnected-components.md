@@ -36,7 +36,7 @@
 	<b>if</b> not visited[ni] <b>then</b>
 		GetArticulationPoints(ni, i)
 	<b>else</b>
-		cycles[i] = cycles[i] + 1;
+		cycles[ni] = cycles[ni] + 1;
 		cycleCount = cycleCount + 1;
 
     <b>if</b> count(neighbors of i <b>expect</b> p) > cycleCount <b>then</b>
