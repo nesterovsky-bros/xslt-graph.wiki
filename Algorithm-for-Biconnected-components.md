@@ -1,4 +1,4 @@
-<p>While working on algorithm to trace <a href="https://en.wikipedia.org/wiki/Biconnected_component">Biconnected components</a> for <a href="https://github.com/nesterovsky-bros/xslt-graph">Graph API in the XSLT</a>&nbsp; we realized that we implemented it unconventionally.</p>
+<p>While working on algorithm to trace <a href="https://en.wikipedia.org/wiki/Biconnected_component">Biconnected components</a> for <a href="https://github.com/nesterovsky-bros/xslt-graph">Graph API in the XSLT</a> we realized that we implemented it unconventionally.</p>
 
 <h3>A pseudocode in <a href="https://en.wikipedia.org/wiki/Biconnected_component">Wikipedia</a> is:</h3>
 
@@ -46,7 +46,7 @@
 
 <p>Algorithms&#39; complexity are the same but state is smaller for our implementation.</p>
 
-<p>What is interesing is that we see no obvious way to transform one algorithm into the other except from starting from Graph theory.</p>
+<p>What is interesting is that we see no obvious way to transform one algorithm into the other except from starting from Graph theory.</p>
 
 <h3>Non recursive pseudocode:</h3>
 
