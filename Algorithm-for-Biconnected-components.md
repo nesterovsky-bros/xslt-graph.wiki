@@ -47,3 +47,46 @@
 <p>Algorithms&#39; complexity are the same but state is smaller for our implementation.</p>
 
 <p>What is interesing is that we see no obvious way to transform one algorithm into the other except from starting from Graph theory.</p>
+
+<h3>Non recursive pseudocode:</h3>
+
+<pre>GetArticulationPoints(i, p)
+state = 0
+
+repeat
+  when state = 0 then
+	visited[i] = true
+	children = neighbors of i except p
+	index = 1
+	state = 1
+	next
+
+  when state = 1 then
+	if index > count(children) then 
+	  if count(children) > cycleCount then
+		Output i as articulation point
+
+	  cycleCount = cycleCount - cycles[i]
+
+	  if (pop(i, p, state, children, index)) 
+		index = index + 1
+		state = 1
+		next
+	  else
+		break
+
+	else
+	  ni = children[index]
+
+	  if visited[ni] then 
+		cycles[ni] = cycles[ni] + 1
+		cycleCount = cycleCount + 1
+		index = index + 1
+		state = 1
+		next
+	  else
+		push(i, p, state, children, index)
+		p = i
+		i = ni
+		state = 0
+		next</pre>
