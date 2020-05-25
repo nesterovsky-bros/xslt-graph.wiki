@@ -32,14 +32,14 @@
 <pre>GetArticulationPoints(i, p)
     visited[i] := true
 
-    <b>for each</b> ni <b>in</b> (neighbors of i <b>expect</b> p) <b>do</b>
+    <b>for each</b> ni <b>in</b> (neighbors of i <b>except</b> p) <b>do</b>
 	<b>if</b> not visited[ni] <b>then</b>
 		GetArticulationPoints(ni, i)
 	<b>else</b>
 		cycles[ni] = cycles[ni] + 1;
 		cycleCount = cycleCount + 1;
 
-    <b>if</b> count(neighbors of i <b>expect</b> p) > cycleCount <b>then</b>
+    <b>if</b> count(neighbors of i <b>except</b> p) > cycleCount <b>then</b>
 	Output i as articulation point
 
     cycleCount = cycleCount - cycles[i];</pre>
