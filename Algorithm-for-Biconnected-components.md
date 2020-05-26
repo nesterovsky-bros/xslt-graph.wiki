@@ -52,6 +52,6 @@
         Output i as articulation point</pre>
 
 <p>Algorithms&#39; complexity are the same.</p>
-<p>What is interesting is that we see no obvious way to transform one algorithms into the other except from starting from Graph theory.</p>
+<p>What is interesting is that we see no obvious way to transform one algorithm into the other except from starting from Graph theory.</p>
 
 <p><b>Note:</b> After series of refactoring (see history of this page) we came to a form that is yet different but very similar to classical.</p>
