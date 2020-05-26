@@ -52,4 +52,4 @@
         Output i as articulation point</pre>
 
 <p>Algorithms&#39; complexity are the same.</p>
-<p>What is interesing is that we see no obvious way to transform one algorithms into the other except from starting from Graph theory.</p>
+<p>What is interesting is that we see no obvious way to transform one algorithms into the other except from starting from Graph theory.</p>
