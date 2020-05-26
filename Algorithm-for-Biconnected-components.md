@@ -41,7 +41,7 @@
             cycleCount = cycleCount - cycles[i]
             cycles[i] = 0
 
-            <b>if</b> cycleCount <= count <b>then</b>
+            <b>if</b> count >= cycleCount <b>then</b>
                 articulationLevel = articulationLevel + 1
 
         <b>else if</b> verticesVisited[ni] <b>then</b>
