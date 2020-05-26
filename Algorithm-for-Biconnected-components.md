@@ -29,7 +29,7 @@
 
 <pre>GetArticulationPoints(v, p)
     index = index + 1
-    vindex = index;
+    vindex = index
     visited[v] = index 
     articulationLevel = 0
 
@@ -40,12 +40,13 @@
             count = cycleCount
             GetArticulationPoints(n, v)
 
-            <b>if</b> count >= cycleCount - cycles[v] <b>then</b>
+            <b>if</b> count >= cycleCount <b>then</b>
                 articulationLevel = articulationLevel + 1
 
         <b>else if</b> nindex &lt; vindex <b>then</b>
-            cycles[n] = cycles[n] + 1;
-            cycleCount = cycleCount + 1;
+            cycleCount = cycleCount + 1
+        <b>else</b>
+            cycleCount = cycleCount - 1
 
     <b>if</b> articulationLevel > 0 <b>then</b>
         Output v as articulation point</pre>
