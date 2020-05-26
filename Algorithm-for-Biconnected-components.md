@@ -27,29 +27,28 @@
 
 <h3>Here is pseudocode:</h3>
 
-<pre>GetArticulationPoints(i, p)
-    visited[i] = true
-    vertices = neighbors of i <b>except</b> p
-    verticesVisited = visited[vertices]
+<pre>GetArticulationPoints(v, p)
+    index = index + 1
+    vindex = index;
+    visited[v] = index 
     articulationLevel = 0
-    cycles[i] = 0
 
-    <b>for each</b> ni <b>in</b> vertices <b>do</b>
-        <b>if</b> not visited[ni] <b>then</b>
+    <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
+        nindex = visited[n]
+
+        <b>if</b> nindex = 0 <b>then</b>
             count = cycleCount
-            GetArticulationPoints(ni, i)
-            cycleCount = cycleCount - cycles[i]
-            cycles[i] = 0
+            GetArticulationPoints(n, v)
 
-            <b>if</b> count >= cycleCount <b>then</b>
+            <b>if</b> count >= cycleCount - cycles[v] <b>then</b>
                 articulationLevel = articulationLevel + 1
 
-        <b>else if</b> verticesVisited[ni] <b>then</b>
-            cycles[ni] = cycles[ni] + 1;
+        <b>else if</b> nindex &lt; vindex <b>then</b>
+            cycles[n] = cycles[n] + 1;
             cycleCount = cycleCount + 1;
 
     <b>if</b> articulationLevel > 0 <b>then</b>
-        Output i as articulation point</pre>
+        Output v as articulation point</pre>
 
 <p>Algorithms&#39; complexity are the same.</p>
 <p>What is interesting is that we see no obvious way to transform one algorithm into the other except from starting from Graph theory.</p>
