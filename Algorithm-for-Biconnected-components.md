@@ -31,22 +31,21 @@
     index = index + 1
     vindex = index
     visited[v] = index 
+    count = cycleCount
     articulationLevel = 0
 
     <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
         nindex = visited[n]
 
         <b>if</b> nindex = 0 <b>then</b>
-            count = cycleCount
             GetArticulationPoints(n, v)
-
-            <b>if</b> count >= cycleCount <b>then</b>
-                articulationLevel = articulationLevel + 1
-
         <b>else if</b> nindex &lt; vindex <b>then</b>
             cycleCount = cycleCount + 1
         <b>else</b>
             cycleCount = cycleCount - 1
+
+        <b>if</b> count >= cycleCount <b>then</b>
+            articulationLevel = articulationLevel + 1
 
     <b>if</b> articulationLevel > 0 <b>then</b>
         Output v as articulation point</pre>
@@ -66,6 +65,7 @@ state = 0
       index = index + 1
       vindex = index
       visited[v] = index 
+      count = cycleCount
       articulationLevel = 0
       iterator = neighbors <b>of</b> v <b>except</b> p
       state = 1
@@ -82,9 +82,11 @@ state = 0
           <b>    else</b>
                   cycleCount = cycleCount - 1
 
+              <b>if</b> count >= cycleCount <b>then</b>
+                    articulationLevel = articulationLevel + 1
+
               <b>next</b>
           <b>else</b>
-              count = cycleCount
               push(v, p, count, articulationLevel, iterator)
               p = v
               v = n
