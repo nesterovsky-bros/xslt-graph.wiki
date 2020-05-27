@@ -29,17 +29,14 @@
 
 <pre>GetArticulationPoints(v, p)
     index = index + 1
-    vindex = index
     visited[v] = index 
     count = cycleCount
     articulationLevel = 0
 
     <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
-        nindex = visited[n]
-
-        <b>if</b> nindex = 0 <b>then</b>
+        <b>if</b> visited[n] = 0 <b>then</b>
             GetArticulationPoints(n, v)
-        <b>else if</b> nindex &lt; vindex <b>then</b>
+        <b>else if</b> visited[n] &lt; visited[v] <b>then</b>
             cycleCount = cycleCount + 1
         <b>else</b>
             cycleCount = cycleCount - 1
@@ -63,7 +60,6 @@ state = 0
 <b>repeat</b>
   <b>when</b> state = 0:
       index = index + 1
-      vindex = index
       visited[v] = index 
       count = cycleCount
       articulationLevel = 0
@@ -74,10 +70,9 @@ state = 0
   <b>when</b> state = 1:
       <b>if</b> (has more in iterator) <b>then</b>
           n = next from iterator
-          nindex = visited[n]
 
-          <b>if</b> nindex != 0 <b>then</b>
-              <b>if</b> nindex < vindex <b>then</b>
+          <b>if</b> visited[n] != 0 <b>then</b>
+              <b>if</b> visited[n] < visited[v] <b>then</b>
                   cycleCount = cycleCount + 1
           <b>    else</b>
                   cycleCount = cycleCount - 1
