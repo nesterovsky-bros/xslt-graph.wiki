@@ -56,7 +56,7 @@
 
 <p><b>Note:</b> After series of refactorings (see history of this page) we came to a form that is yet different but very similar to classical.</p>
 
-<h3>Non-recursive is pseudocode:</h3>
+<h3>Non-recursive pseudocode:</h3>
 
 <pre>GetArticulationPoints(v, p)
 state = 0
