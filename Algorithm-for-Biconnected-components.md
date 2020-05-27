@@ -31,7 +31,7 @@
     index = index + 1
     visited[v] = index 
     count = cycleCount
-    articulationLevel = 0
+    articulation = false
 
     <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
         <b>if</b> visited[n] = 0 <b>then</b>
@@ -42,9 +42,9 @@
             cycleCount = cycleCount - 1
 
         <b>if</b> count >= cycleCount <b>then</b>
-            articulationLevel = articulationLevel + 1
+            articulation = true
 
-    <b>if</b> articulationLevel > 0 <b>then</b>
+    <b>if</b> articulation <b>then</b>
         Output v as articulation point</pre>
 
 <p>Algorithms&#39; complexity are the same.</p>
@@ -62,7 +62,7 @@ state = 0
       index = index + 1
       visited[v] = index 
       count = cycleCount
-      articulationLevel = 0
+      articulation = false
       iterator = neighbors <b>of</b> v <b>except</b> p
       state = 1
       <b>next</b>
@@ -78,22 +78,22 @@ state = 0
                   cycleCount = cycleCount - 1
 
               <b>if</b> count >= cycleCount <b>then</b>
-                    articulationLevel = articulationLevel + 1
+                    articulation = true
 
               <b>next</b>
           <b>else</b>
-              push(v, p, count, articulationLevel, iterator)
+              push(v, p, count, articulation, iterator)
               p = v
               v = n
               state = 0
               <b>next</b>
       <b>else</b>
-          <b>if</b> articulationLevel > 0 <b>then</b>
+          <b>if</b> articulation <b>then</b>
               Output v as articulation point
 
-          <b>if</b> pop(v, p, count, articulationLevel, iterator) <b>then</b>
+          <b>if</b> pop(v, p, count, articulation, iterator) <b>then</b>
               <b>if</b> count >= cycleCount <b>then</b>
-                    articulationLevel = articulationLevel + 1
+                    articulation = true
 
               state = 1
               <b>next</b>
