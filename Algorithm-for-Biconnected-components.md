@@ -27,24 +27,23 @@
 
 <h3>Here is pseudocode:</h3>
 
-<pre>GetArticulationPoints(v, p)
+<pre>GetArticulationPoints(v, p) -&gt; result
     index = index + 1
     visited[v] = index 
-    count = cycleCount
-    articulation = false
+    result = index
+    articulation = p = null ? -1 : 0
 
     <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
         <b>if</b> visited[n] = 0 <b>then</b>
-            GetArticulationPoints(n, v)
-        <b>else if</b> visited[n] &lt; visited[v] <b>then</b>
-            cycleCount = cycleCount + 1
+            nresult = GetArticulationPoints(n, v)
+            result = min(result, nresult)
+
+            <b>if</b> nresult &gt;= visited[v] <b>then</b>
+                articulation = articulation + 1
         <b>else</b>
-            cycleCount = cycleCount - 1
+            result = min(result, visited[n])
 
-        <b>if</b> count >= cycleCount <b>then</b>
-            articulation = true
-
-    <b>if</b> articulation <b>then</b>
+    <b>if</b> articulation &gt; 0 <b>then</b>
         Output v as articulation point</pre>
 
 <p>Algorithms&#39; complexity are the same.</p>
@@ -61,8 +60,8 @@ state = 0
   <b>when</b> state = 0:
       index = index + 1
       visited[v] = index 
-      count = cycleCount
-      articulation = false
+      result = index
+      articulation = p = null ? -1 : 0
       iterator = neighbors <b>of</b> v <b>except</b> p
       state = 1
       <b>next</b>
@@ -72,30 +71,27 @@ state = 0
           n = next from iterator
 
           <b>if</b> visited[n] != 0 <b>then</b>
-              <b>if</b> visited[n] < visited[v] <b>then</b>
-                  cycleCount = cycleCount + 1
-          <b>    else</b>
-                  cycleCount = cycleCount - 1
-
-              <b>if</b> count >= cycleCount <b>then</b>
-                    articulation = true
+              result = min(result, visited[n])
 
               <b>next</b>
           <b>else</b>
-              push(v, p, count, articulation, iterator)
+              push(v, p, result, articulation, iterator)
               p = v
               v = n
               state = 0
               <b>next</b>
       <b>else</b>
-          <b>if</b> articulation <b>then</b>
+          <b>if</b> articulation > 0 <b>then</b>
               Output v as articulation point
 
-          <b>if</b> pop(v, p, count, articulation, iterator) <b>then</b>
-              <b>if</b> count >= cycleCount <b>then</b>
-                    articulation = true
+          nresult = result
 
-              state = 1
+          <b>if</b> pop(v, p, result, articulation, iterator) <b>then</b>
+              result = min(result, nresult)
+
+            <b>  if</b> nresult &gt;= visited[v] <b>then</b>
+                  articulation = articulation + 1
+
               <b>next</b>
           <b>else</b>
               <b>break</b></pre>
