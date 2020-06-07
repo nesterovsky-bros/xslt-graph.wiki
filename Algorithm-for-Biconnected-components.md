@@ -98,36 +98,23 @@ state = 0
 
 <h3>Pseudocode for biconnected components:</h3>
 
-<pre>GetBiconnectedComponents(v, p) -> result
+<pre>GetBiconnectedComponents(v, p) -> result(index, component)
   index = index + 1
   visited[v] = index 
-  result = index
-  components[index] = v
+  result = (index, v)
 
-  <b>for each</b> n in neighbors of v <b>except</b> p <b>do</b>
+  <b>for</b> each n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
       <b>if</b> visited[n] = 0 <b>then</b>
           nresult = GetBiconnectedComponents(n, v)
 
-          <b>if</b> nresult >= visited[v] <b>then</b>
-              Output components[nresult] as biconnected component
-              components[visited[v]] = v
-              components[nresult] = ∅
-          <b>else if</b> nresult < result <b>then</b>
-              components[nresult] = v ∪ components[nresult] ∪ components[result]
-              components[result] = ∅
+          <b>if</b> nresult.index >= visited[v] <b>then</b>
+              Output v ∪ nresult.component as biconnected component
           <b>else</b>
-              components[result] = v ∪ components[nresult] ∪ components[result]
-              components[nresult] = ∅
+              result.component = result.component ∪ nresult.component
 
-          result = min(result, nresult)
+          result.index = min(result.index, nresult.index)
       <b>else</b>
-          nresult = visited[n];
-
-          <b>if</b> nresult < result <b>then</b>
-              components[nresult] = v ∪ components[nresult] ∪ components[result]
-              components[result] = ∅
-    
-          result = min(result, nresult)
+          result.index = min(result.index, visited[n])
 
   <b>if</b> index = 1 <b>then</b>
     Output v as biconnected component</pre>
