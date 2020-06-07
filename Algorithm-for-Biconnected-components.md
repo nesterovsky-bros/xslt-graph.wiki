@@ -95,3 +95,39 @@ state = 0
               <b>next</b>
           <b>else</b>
               <b>break</b></pre>
+
+<h3>Pseudocode for biconnected components:</h3>
+
+<pre>GetBiconnectedComponents(v, p) -> result
+  index = index + 1
+  visited[v] = index 
+  result = index
+  components[index] = v
+
+  for each n in neighbors of v except p do
+      if visited[n] = 0 then
+          nresult = GetBiconnectedComponents(n, v)
+
+          if nresult >= visited[v] then
+              Output components[nresult] as biconnected component
+              components[visited[v]] = v
+              components[nresult] = ∅
+          else if nresult < result then
+              components[nresult] = v ∪ components[nresult] ∪ components[result]
+              components[result] = ∅
+          else
+              components[result] = v ∪ components[nresult] ∪ components[result]
+              components[nresult] = ∅
+
+          result = min(result, nresult)
+      else
+          nresult = visited[n];
+
+          if nresult < result then
+              components[nresult] = v ∪ components[nresult] ∪ components[result]
+              components[result] = ∅
+    
+          result = min(result, nresult)
+
+  if index = 1 then
+    Output v as biconnected component</pre>
