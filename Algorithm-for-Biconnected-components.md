@@ -103,7 +103,7 @@ state = 0
   visited[v] = index 
   result = (index, v)
 
-  <b>for</b> each n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
+  <b>for each</b> n <b>in</b> neighbors of v <b>except</b> p <b>do</b>
       <b>if</b> visited[n] = 0 <b>then</b>
           nresult = GetBiconnectedComponents(n, v)
 
