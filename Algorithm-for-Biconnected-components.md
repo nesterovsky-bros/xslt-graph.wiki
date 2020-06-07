@@ -104,30 +104,30 @@ state = 0
   result = index
   components[index] = v
 
-  for each n in neighbors of v except p do
-      if visited[n] = 0 then
+  <b>for each</b> n in neighbors of v <b>except</b> p <b>do<b>
+      <b>if</b> visited[n] = 0 <b>then</b>
           nresult = GetBiconnectedComponents(n, v)
 
-          if nresult >= visited[v] then
+          <b>if</b> nresult >= visited[v] <b>then</b>
               Output components[nresult] as biconnected component
               components[visited[v]] = v
               components[nresult] = ∅
-          else if nresult < result then
+          <b>else if</b> nresult < result <b>then</b>
               components[nresult] = v ∪ components[nresult] ∪ components[result]
               components[result] = ∅
-          else
+          <b>else</b>
               components[result] = v ∪ components[nresult] ∪ components[result]
               components[nresult] = ∅
 
           result = min(result, nresult)
-      else
+      <b>else</b>
           nresult = visited[n];
 
-          if nresult < result then
+          <b>if</b> nresult < result <b>then</b>
               components[nresult] = v ∪ components[nresult] ∪ components[result]
               components[result] = ∅
     
           result = min(result, nresult)
 
-  if index = 1 then
+  <b>if</b> index = 1 <b>then</b>
     Output v as biconnected component</pre>
